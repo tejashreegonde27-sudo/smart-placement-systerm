@@ -1,0 +1,26 @@
+package com.placement.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import com.placement.model.Student;
+import com.placement.repository.StudentRepository;
+
+import java.util.List;
+
+@RestController
+@CrossOrigin(origins = "*")
+public class StudentController {
+
+    @Autowired
+    private StudentRepository repo;
+
+    @PostMapping("/students")
+    public Student addStudent(@RequestBody Student student) {
+        return repo.save(student);
+    }
+
+    @GetMapping("/students")
+    public List<Student> getStudents() {
+        return repo.findAll();
+    }
+}
